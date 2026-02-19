@@ -1,0 +1,14 @@
+services:
+  biblioteca-app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: biblioteca-app
+    ports:
+      - "9001:80"
+    volumes:
+      - ./:/var/www/biblioteca:cached
+      - ./docker/apache/000-default.conf:/etc/apache2/sites-available/000-default.conf:ro
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/biblioteca/public
+    restart: unless-stopped
